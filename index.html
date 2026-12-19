@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <title>青崖寻仙记</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1b1a17; overflow: hidden; touch-action: none; }
+    #stage { height: 100%; }
+    canvas { display: block; touch-action: none; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <script>
+    // 游戏没开起来时（老手机的浏览器缺东西，game.js 一加载就报错）不让玩家对着黑屏：写一句话，底下附上报错原文，截图发来就知道缺的是什么。
+    // 游戏开起来以后（main.ts 设 window.__qyUp）的报错不管，由游戏自己兜。这一段只能用老写法（var、function），新语法老浏览器读不懂
+    (function () {
+      var shown = false;
+      window.addEventListener('error', function (e) {
+        // 只认 game.js 里的：页面上别的脚本（宿主注入的）报错不算
+        if (window.__qyUp || shown || !e || String(e.filename || '').indexOf('game.js') < 0) return;
+        shown = true;
+        var msg = (e && e.message) || '';
+        if (e && e.filename) msg += '（' + String(e.filename).split('/').pop().split('?')[0] + ' ' + e.lineno + ':' + e.colno + '）';
+        var box = document.createElement('div');
+        box.style.cssText = 'position:fixed;left:0;right:0;top:38%;padding:0 32px;text-align:center;color:#e8dcc4;font:17px/1.8 serif';
+        var h = document.createElement('div');
+        h.style.cssText = 'font-size:20px;margin-bottom:10px';
+        h.textContent = '游戏没能打开';
+        var p = document.createElement('div');
+        p.style.fontSize = '15px';
+        p.textContent = '换个浏览器，或者更新浏览器再试试';
+        var d = document.createElement('div');
+        d.style.cssText = 'margin-top:18px;font:12px/1.6 monospace;color:#8a8070;word-break:break-all';
+        d.textContent = msg + ' · ' + navigator.userAgent;
+        box.appendChild(h);
+        box.appendChild(p);
+        box.appendChild(d);
+        document.body.appendChild(box);
+      });
+    })();
+  </script>
+  <script src="game.js?v=d7947ee281"></script>
+</body>
+</html>
